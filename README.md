@@ -92,6 +92,14 @@ electric-erp/
 - `POST /api/products/:id/buy` - Record purchase
 - `POST /api/products/:id/sell` - Record sale
 
+### Authentication
+- `POST /api/auth/login` - Sign in
+- `POST /api/auth/refresh` - Refresh the access token
+- `POST /api/auth/logout` - Sign out
+- `GET /api/auth/me` - Get the current user
+- `POST /api/auth/forgot-password` - Request a password reset email
+- `POST /api/auth/reset-password/:token` - Set a new password
+
 ### Finance
 - `GET /api/finance/summary` - Get balance and credit summary
 - `GET /api/finance/reports` - Get finance reports
@@ -120,7 +128,7 @@ electric-erp/
 1. Clone the repository:
 ```bash
 git clone https://github.com/petrosasmamaw/adiss-electric-erp.git
-cd electric-erp
+cd adiss-electric-erp
 ```
 
 2. Install frontend dependencies:
@@ -140,7 +148,16 @@ Create `.env` file in the `server/` directory:
 ```env
 DATABASE_URL=postgresql://username:password@localhost:5432/electric_erp
 API_PORT=4000
+FRONTEND_URL=http://localhost:3000
+JWT_ACCESS_SECRET=your_access_secret
+JWT_REFRESH_SECRET=your_refresh_secret
+
+# Password reset email
+RESEND_API_KEY=your_resend_key
+RESEND_FROM=your_sender_address
 ```
+
+The frontend reads `NEXT_PUBLIC_API_URL` from `.env.local` in the project root.
 
 5. Create the PostgreSQL database:
 ```sql
@@ -175,7 +192,7 @@ The application uses the following main tables:
 
 ## Currency
 
-The application uses Ethiopian Birr (Rs) as the default currency.
+The application uses Ethiopian Birr (ETB) as the default currency.
 
 ## License
 
